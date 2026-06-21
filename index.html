@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Villa Marijana — Apartmani i sobe u Vodicama</title>
+<meta name="description" content="Villa Marijana — obiteljska vila s apartmanima i sobama u Vodicama. Korak do mora, mirna terasa, topla dalmatinska dobrodošlica. Rezervirajte svoj ljetni dom uz Jadran." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<style>
+:root{
+  --bg-base:#F5F4F1;
+  --bg-alt:#EBEAE2;
+  --text-dark:#2C2924;
+  --text-mid:#7C7570;
+  --accent:#1E7E78;       /* sea-teal */
+  --accent-deep:#155F5A;
+  --stone:#9C938C;
+  --line:rgba(44,41,36,0.14);
+  --font-display:'Cormorant Garamond',serif;
+  --font-body:'DM Sans',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased}
+body{
+  font-family:var(--font-body);
+  background:var(--bg-base);
+  color:var(--text-dark);
+  font-weight:400;
+  line-height:1.7;
+  overflow-x:hidden;
+  cursor:none;
+}
+@media (hover:none){body{cursor:auto}}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+@media(max-width:768px){.wrap{padding:0 22px}}
+
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-mid);font-weight:500}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;line-height:1.08;letter-spacing:.01em}
+.serif-italic{font-style:italic;font-family:var(--font-display)}
+
+/* Preloader */
+.preloader{position:fixed;inset:0;background:var(--bg-base);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.preloader-name{font-family:var(--font-display);font-size:clamp(34px,6vw,64px);letter-spacing:.04em;color:var(--text-dark);opacity:0}
+.preloader-sub{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-top:14px;opacity:0}
+
+/* Custom cursor */
+.cursor{position:fixed;top:0;left:0;width:9px;height:9px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);mix-blend-mode:normal}
+.cursor-ring{position:fixed;top:0;left:0;width:38px;height:38px;border:1px solid rgba(30,126,120,.5);border-radius:50%;pointer-events:none;z-index:9997;transform:translate(-50%,-50%)}
+@media(hover:none){.cursor,.cursor-ring{display:none}}
+
+/* Header */
+header{position:fixed;top:0;left:0;width:100%;z-index:900;padding:22px 0;transition:background .4s ease,padding .4s ease,box-shadow .4s ease}
+header.scrolled{background:rgba(245,244,241,.93);backdrop-filter:blur(10px);padding:14px 0;box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--font-display);font-size:24px;letter-spacing:.04em;color:#fff;transition:color .4s}
+header.scrolled .logo{color:var(--text-dark)}
+.nav-links{display:flex;gap:34px;align-items:center}
+.nav-links a.navlink{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.92);transition:color .4s}
+header.scrolled .nav-links a.navlink{color:var(--text-mid)}
+.nav-links a.navlink:hover{color:var(--accent)}
+.cta-group{display:flex;gap:12px;align-items:center}
+.btn{font-family:var(--font-body);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:12px 22px;border-radius:2px;transition:all .3s ease;cursor:none;border:1px solid transparent;font-weight:500}
+@media(hover:none){.btn{cursor:pointer}}
+.btn-solid{background:var(--accent);color:#fff}
+.btn-solid:hover{background:var(--accent-deep)}
+.btn-ghost{border-color:rgba(255,255,255,.6);color:#fff}
+header.scrolled .btn-ghost{border-color:var(--line);color:var(--text-dark)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.nav-toggle{display:none}
+@media(max-width:980px){
+  .nav-links{display:none}
+  .nav-toggle{display:flex;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+  .nav-toggle span{width:26px;height:1.5px;background:#fff;transition:.3s}
+  header.scrolled .nav-toggle span{background:var(--text-dark)}
+}
+/* mobile menu overlay */
+.mobile-menu{position:fixed;inset:0;background:var(--bg-base);z-index:950;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.mobile-menu.open{transform:translateY(0)}
+.mobile-menu a{font-family:var(--font-display);font-size:30px;color:var(--text-dark)}
+.mobile-menu .close{position:absolute;top:24px;right:24px;font-size:30px;background:none;border:none;cursor:pointer}
+
+/* Hero */
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,40,40,.34) 0%,rgba(20,40,40,.12) 40%,rgba(20,40,40,.42) 100%)}
+.hero-content{position:relative;z-index:2;text-align:center;color:#fff;padding:0 24px;max-width:920px}
+.hero-content .eyebrow{color:rgba(255,255,255,.9)}
+.hero h1{font-size:clamp(46px,8vw,104px);color:#fff;margin:18px 0 20px;font-weight:500}
+.hero p.lede{font-size:clamp(16px,2vw,20px);color:rgba(255,255,255,.94);max-width:560px;margin:0 auto;font-weight:300}
+.scroll-ind{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff}
+.scroll-ind .line{width:1px;height:46px;background:rgba(255,255,255,.6);overflow:hidden;position:relative}
+.scroll-ind .line::after{content:"";position:absolute;top:-100%;left:0;width:100%;height:100%;background:#fff;animation:scrolldown 2s infinite}
+@keyframes scrolldown{0%{top:-100%}60%,100%{top:100%}}
+.scroll-ind span{font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+
+/* Section base */
+section{position:relative}
+.section-pad{padding:120px 0}
+@media(max-width:768px){.section-pad{padding:74px 0}}
+
+/* Manifest */
+.manifest{text-align:center;max-width:760px;margin:0 auto;padding:0 24px}
+.manifest h2{font-size:clamp(28px,4vw,46px);font-weight:400;line-height:1.25}
+.manifest .accent-word{color:var(--accent);font-style:italic}
+
+/* Section heading */
+.sec-head{margin-bottom:54px;max-width:680px}
+.sec-head .eyebrow{display:block;margin-bottom:14px}
+.sec-head h2{font-size:clamp(30px,4.4vw,54px);font-weight:500}
+.sec-head p{color:var(--text-mid);margin-top:16px;font-size:16px}
+
+/* Apartments / Swiper */
+.rooms{background:var(--bg-alt)}
+.room-swiper{padding-bottom:10px;overflow:visible}
+.room-card{background:var(--bg-base);border-radius:3px;overflow:hidden;height:100%;display:flex;flex-direction:column}
+.room-card .img-wrap{position:relative;aspect-ratio:4/3;overflow:hidden}
+.room-card .img-wrap img{transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.room-card:hover .img-wrap img{transform:scale(1.06)}
+.room-card .badge{position:absolute;top:14px;left:14px;background:rgba(245,244,241,.92);color:var(--text-dark);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:2px}
+.room-body{padding:26px 26px 30px}
+.room-body h3{font-size:27px;margin-bottom:8px}
+.room-body .cap{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.room-body p{color:var(--text-mid);font-size:15px;margin-bottom:18px}
+.amen{display:flex;flex-wrap:wrap;gap:8px}
+.amen span{font-size:11px;letter-spacing:.04em;color:var(--text-mid);border:1px solid var(--line);padding:5px 11px;border-radius:20px}
+.swiper-nav{display:flex;gap:12px;margin-top:34px}
+.swiper-nav button{width:50px;height:50px;border:1px solid var(--line);background:none;border-radius:50%;cursor:none;font-size:18px;color:var(--text-dark);transition:.3s;display:flex;align-items:center;justify-content:center}
+@media(hover:none){.swiper-nav button{cursor:pointer}}
+.swiper-nav button:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* Split / host */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+@media(max-width:900px){.split{grid-template-columns:1fr;gap:38px}}
+.split .img-side{aspect-ratio:4/5;overflow:hidden;border-radius:3px}
+.split.rev .img-side{order:2}
+@media(max-width:900px){.split.rev .img-side{order:0}}
+.split-text h2{font-size:clamp(28px,4vw,46px);margin-bottom:22px}
+.split-text p{color:var(--text-mid);margin-bottom:18px}
+.split-text .sig{font-family:var(--font-display);font-style:italic;font-size:22px;color:var(--text-dark);margin-top:8px}
+
+/* Things to do */
+.todo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+@media(max-width:860px){.todo-grid{grid-template-columns:1fr}}
+.todo-card .img-wrap{aspect-ratio:3/2;overflow:hidden;border-radius:3px;margin-bottom:18px}
+.todo-card .img-wrap img{transition:transform 1s ease}
+.todo-card:hover .img-wrap img{transform:scale(1.05)}
+.todo-card h3{font-size:23px;margin-bottom:8px}
+.todo-card .meta{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.todo-card p{color:var(--text-mid);font-size:14.5px}
+
+/* Gallery */
+.gallery{background:var(--bg-alt)}
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px}
+@media(max-width:860px){.gal-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}}
+.gal-item{overflow:hidden;border-radius:3px}
+.gal-item img{transition:transform 1s ease}
+.gal-item:hover img{transform:scale(1.06)}
+.gal-item.tall{grid-row:span 2}
+.gal-item.wide{grid-column:span 2}
+
+/* Location */
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+@media(max-width:900px){.loc-grid{grid-template-columns:1fr;gap:32px}}
+.map-frame{border:none;width:100%;height:420px;border-radius:3px;filter:grayscale(.2) contrast(1.02)}
+@media(max-width:900px){.map-frame{height:320px}}
+.loc-text h2{font-size:clamp(28px,4vw,46px);margin-bottom:20px}
+.loc-text p{color:var(--text-mid);margin-bottom:16px}
+.loc-list{list-style:none;margin-top:22px}
+.loc-list li{padding:12px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:14px}
+.loc-list li span:first-child{color:var(--text-dark);font-weight:500}
+.loc-list li span:last-child{color:var(--text-mid)}
+
+/* Contact / footer */
+footer{background:var(--text-dark);color:#E9E6E0;padding:90px 0 36px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:44px;margin-bottom:60px}
+@media(max-width:780px){.foot-grid{grid-template-columns:1fr;gap:34px}}
+footer .logo-f{font-family:var(--font-display);font-size:32px;color:#fff;margin-bottom:18px;letter-spacing:.03em}
+footer p,footer a{color:rgba(233,230,224,.72);font-size:14.5px;line-height:1.9}
+footer a:hover{color:#fff}
+footer h4{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;font-weight:500}
+.foot-cta{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.foot-cta .btn-solid{background:var(--accent)}
+.foot-cta .btn-ghost{border-color:rgba(255,255,255,.25);color:#fff}
+.foot-cta .btn-ghost:hover{border-color:#fff}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12.5px;color:rgba(233,230,224,.5)}
+
+/* Enquiry slide-in panel */
+.enquiry-panel{position:fixed;top:0;right:0;width:min(460px,100vw);height:100vh;background:var(--bg-base);transform:translateX(100%);z-index:1000;overflow-y:auto;padding:50px 40px;box-shadow:-20px 0 60px rgba(0,0,0,.16)}
+.enquiry-panel h3{font-size:34px;margin-bottom:8px}
+.enquiry-panel .sub{color:var(--text-mid);font-size:14px;margin-bottom:28px}
+.enquiry-panel .close-e{position:absolute;top:26px;right:30px;font-size:26px;background:none;border:none;cursor:pointer;color:var(--text-dark)}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-mid);margin-bottom:7px}
+.field input,.field textarea,.field select{width:100%;padding:13px 14px;border:1px solid var(--line);background:#fff;border-radius:2px;font-family:var(--font-body);font-size:15px;color:var(--text-dark)}
+.field textarea{resize:vertical;min-height:90px}
+.enquiry-panel .btn-solid{width:100%;text-align:center;padding:15px;font-size:12px}
+.panel-overlay{position:fixed;inset:0;background:rgba(20,20,18,.4);z-index:999;opacity:0;pointer-events:none;transition:opacity .4s}
+.panel-overlay.show{opacity:1;pointer-events:all}
+
+/* mobile booking bar */
+.mobile-bar{position:fixed;bottom:0;left:0;width:100%;background:var(--bg-base);border-top:1px solid var(--line);display:none;z-index:880;padding:11px 16px;gap:10px;box-shadow:0 -4px 20px rgba(0,0,0,.06)}
+.mobile-bar .btn{flex:1;text-align:center;justify-content:center;padding:14px}
+@media(max-width:980px){.mobile-bar{display:flex}}
+@media(max-width:980px){footer{padding-bottom:90px}}
+
+[data-reveal]{will-change:transform,opacity}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .scroll-ind .line::after{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="preloader">
+  <div class="preloader-name">Villa Marijana</div>
+  <div class="preloader-sub">Vodice · Jadran</div>
+</div>
+
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+
+<header id="header">
+  <div class="wrap nav">
+    <a href="#" class="logo">Villa Marijana</a>
+    <nav class="nav-links">
+      <a class="navlink" href="#apartmani">Apartmani</a>
+      <a class="navlink" href="#onama">O nama</a>
+      <a class="navlink" href="#vodice">Vodice</a>
+      <a class="navlink" href="#galerija">Galerija</a>
+      <a class="navlink" href="#lokacija">Lokacija</a>
+    </nav>
+    <div class="cta-group">
+      <a class="btn btn-ghost" data-open-enquiry href="#">Upit</a>
+      <a class="btn btn-solid" href="#lokacija">Rezerviraj</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Izbornik"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close" id="menuClose" aria-label="Zatvori">&times;</button>
+  <a href="#apartmani">Apartmani</a>
+  <a href="#onama">O nama</a>
+  <a href="#vodice">Vodice</a>
+  <a href="#galerija">Galerija</a>
+  <a href="#lokacija">Lokacija</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1505764706515-aa95265c5abc?auto=format&fit=crop&w=2000&q=80" alt="Turquoise Adriatic sea at golden hour near Vodice" />
+  </div>
+  <div class="hero-content">
+    <span class="eyebrow">Apartmani i sobe · Vodice</span>
+    <h1>More pred vratima,<br><span class="serif-italic">dom u srcu</span></h1>
+    <p class="lede">Obiteljska vila uz jadransku obalu — gdje jutro počinje mirisom borova, a dan završava bojama zalaska nad marinom.</p>
+  </div>
+  <div class="scroll-ind"><div class="line"></div><span>Istražite</span></div>
+</section>
+
+<!-- MANIFEST -->
+<section class="section-pad">
+  <div class="manifest" data-reveal>
+    <h2>Villa Marijana nosi žensko ime i toplinu doma. Ovdje niste gost u hotelu — vi ste <span class="accent-word">dobrodošli kao obitelj</span>, na mjestu gdje se sunce, kamen i more brinu o ostatku.</h2>
+  </div>
+</section>
+
+<!-- APARTMENTS -->
+<section class="section-pad rooms" id="apartmani">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">Smještaj</span>
+      <h2>Naši apartmani i sobe</h2>
+      <p>Svaka jedinica nosi svoje ime i svoj karakter — od svijetlih apartmana s pogledom na more do mirne sobe pod borovima. Spremni za parove, obitelji i duge ljetne dane.</p>
+    </div>
+
+    <div class="swiper room-swiper" data-reveal>
+      <div class="swiper-wrapper">
+
+        <div class="swiper-slide">
+          <article class="room-card">
+            <div class="img-wrap">
+              <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80" alt="Apartman Lavanda — svijetli interijer" />
+              <span class="badge">Apartman · 4 osobe</span>
+            </div>
+            <div class="room-body">
+              <h3>Apartman Lavanda</h3>
+              <div class="cap">2 spavaće sobe · 55 m²</div>
+              <p>Prostran apartman s velikom terasom okrenutom moru. Svjetlo cijeli dan, idealan za obitelji.</p>
+              <div class="amen"><span>Pogled na more</span><span>Terasa</span><span>Klima</span><span>Kuhinja</span><span>Wi-Fi</span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="swiper-slide">
+          <article class="room-card">
+            <div class="img-wrap">
+              <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80" alt="Apartman Maslina — dnevni boravak" />
+              <span class="badge">Apartman · 3 osobe</span>
+            </div>
+            <div class="room-body">
+              <h3>Apartman Maslina</h3>
+              <div class="cap">1 spavaća soba · 42 m²</div>
+              <p>Topao apartman u sjeni stare masline. Mir i hlad za parove koji traže predah uz more.</p>
+              <div class="amen"><span>Vrtna terasa</span><span>Klima</span><span>Kuhinja</span><span>Parking</span><span>Wi-Fi</span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="swiper-slide">
+          <article class="room-card">
+            <div class="img-wrap">
+              <img src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=900&q=80" alt="Apartman Marina — pogled na vodički port" />
+              <span class="badge">Apartman · 5 osoba</span>
+            </div>
+            <div class="room-body">
+              <h3>Apartman Marina</h3>
+              <div class="cap">2 spavaće sobe · 62 m²</div>
+              <p>Najveći apartman vile, s pogledom prema marini i palmama. Prostran za veće obitelji i društva.</p>
+              <div class="amen"><span>Pogled na marinu</span><span>Dvije terase</span><span>Klima</span><span>Perilica</span><span>Wi-Fi</span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="swiper-slide">
+          <article class="room-card">
+            <div class="img-wrap">
+              <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=80" alt="Soba Ružmarin — komorna soba" />
+              <span class="badge">Soba · 2 osobe</span>
+            </div>
+            <div class="room-body">
+              <h3>Soba Ružmarin</h3>
+              <div class="cap">Dvokrevetna soba · 24 m²</div>
+              <p>Komorna soba s vlastitom kupaonicom i malim balkonom. Savršena za parove na kratkom bijegu.</p>
+              <div class="amen"><span>Balkon</span><span>Klima</span><span>Vlastita kupaonica</span><span>Doručak</span><span>Wi-Fi</span></div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </div>
+    <div class="swiper-nav" data-reveal>
+      <button class="room-prev" aria-label="Prethodni">&#8592;</button>
+      <button class="room-next" aria-label="Sljedeći">&#8594;</button>
+    </div>
+  </div>
+</section>
+
+<!-- HOST / O NAMA -->
+<section class="section-pad" id="onama">
+  <div class="wrap split">
+    <div class="img-side" data-reveal>
+      <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1000&q=80" alt="Terasa vile s pogledom na more" />
+    </div>
+    <div class="split-text" data-reveal>
+      <span class="eyebrow">O nama</span>
+      <h2>Vila s imenom, vila sa srcem</h2>
+      <p>Villa Marijana nije nastala kao posao, nego kao dom koji smo otvorili za goste s istog kraja svijeta s kojeg dolaze i naši najdraži ljetni gosti — iz Njemačke, Češke, Poljske i svih krajeva odakle se dolazi po sunce.</p>
+      <p>Brinemo se za svaki detalj sami: od svježih ručnika na terasi do savjeta gdje pojesti najbolju ribu u Vodicama. Naš cilj je jednostavan — da odete kao prijatelji, a vratite se kao obitelj.</p>
+      <div class="sig">— Obitelj domaćina, Villa Marijana</div>
+    </div>
+  </div>
+</section>
+
+<!-- THINGS TO DO -->
+<section class="section-pad" id="vodice" style="background:var(--bg-alt)">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">Vodice i okolica</span>
+      <h2>Što vas čeka uz vrata</h2>
+      <p>Vodice su sunčani jadranski gradić marine, palmi i šetnice uz more. Sve je nadohvat — od jutarnje kave uz lučicu do izleta na slapove Krke.</p>
+    </div>
+    <div class="todo-grid">
+      <article class="todo-card" data-reveal>
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?auto=format&fit=crop&w=800&q=80" alt="Šetnica uz vodičku marinu" /></div>
+        <div class="meta">5 min hoda</div>
+        <h3>Šetnica i marina</h3>
+        <p>Riva s palmama, kafići i jedrilice — srce vodičkog ljeta na svega nekoliko minuta od vile.</p>
+      </article>
+      <article class="todo-card" data-reveal>
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1530841377377-3ff06c0ca713?auto=format&fit=crop&w=800&q=80" alt="Turkizno more i plaža" /></div>
+        <div class="meta">Korak do mora</div>
+        <h3>Plaže i kupanje</h3>
+        <p>Turkizno more i šljunčane uvale tik uz vilu — savršeno za jutarnje plivanje prije doručka.</p>
+      </article>
+      <article class="todo-card" data-reveal>
+        <div class="img-wrap"><img src="https://images.unsplash.com/photo-1602391833977-358a52198938?auto=format&fit=crop&w=800&q=80" alt="Slapovi Krke u nacionalnom parku" /></div>
+        <div class="meta">30 min vožnje</div>
+        <h3>NP Krka i Šibenik</h3>
+        <p>Slapovi Krke, povijesni Šibenik i otoci Kornati — savršeni izleti za jedan dan.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section-pad gallery" id="galerija">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">Galerija</span>
+      <h2>Trenuci uz vilu</h2>
+    </div>
+    <div class="gal-grid" data-reveal>
+      <div class="gal-item tall"><img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=800&q=80" alt="Bazen i terasa vile" /></div>
+      <div class="gal-item wide"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=80" alt="Mediteranska vila s terasom" /></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=700&q=80" alt="Svijetli interijer apartmana" /></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=700&q=80" alt="Pogled na more i borove" /></div>
+      <div class="gal-item wide"><img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=80" alt="Palme i obala Vodica" /></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=700&q=80" alt="Udobna spavaća soba" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="section-pad" id="lokacija">
+  <div class="wrap loc-grid">
+    <div class="loc-text" data-reveal>
+      <span class="eyebrow">Lokacija</span>
+      <h2>Pronađite nas u Vodicama</h2>
+      <p>Villa Marijana smještena je u mirnoj zoni Vodica, na samo nekoliko minuta hoda od mora i središta grada. Lako dostupna, a ipak dovoljno povučena za miran odmor.</p>
+      <ul class="loc-list">
+        <li><span>More</span><span>Korak do plaže</span></li>
+        <li><span>Centar i marina</span><span>5 min hoda</span></li>
+        <li><span>Šibenik</span><span>15 min vožnje</span></li>
+        <li><span>Zračna luka Split</span><span>~50 min vožnje</span></li>
+      </ul>
+      <div class="foot-cta" style="margin-top:28px">
+        <a class="btn btn-solid" data-open-enquiry href="#">Rezerviraj termin</a>
+        <a class="btn btn-ghost" style="border-color:var(--line);color:var(--text-dark)" href="mailto:ivan.tihi1@si.t-com.hr">Pošalji upit</a>
+      </div>
+    </div>
+    <div data-reveal>
+      <iframe class="map-frame" src="https://maps.google.com/maps?q=Villa+Marijana+Vodice&output=embed" loading="lazy" title="Lokacija Villa Marijana Vodice"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo-f">Villa Marijana</div>
+        <p>Apartmani i sobe u Vodicama. More pred vratima, dom u srcu — vaš ljetni dom uz jadransku obalu.</p>
+        <div class="foot-cta">
+          <a class="btn btn-solid" data-open-enquiry href="#">Rezerviraj</a>
+          <a class="btn btn-ghost" data-open-enquiry href="#">Upit</a>
+        </div>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <p><a href="mailto:ivan.tihi1@si.t-com.hr">ivan.tihi1@si.t-com.hr</a></p>
+        <p>Vodice, Hrvatska</p>
+        <p><a href="https://vodice-villa-marijana.com" target="_blank" rel="noopener">vodice-villa-marijana.com</a></p>
+      </div>
+      <div>
+        <h4>Sadržaj</h4>
+        <p><a href="#apartmani">Apartmani i sobe</a></p>
+        <p><a href="#onama">O nama</a></p>
+        <p><a href="#vodice">Vodice</a></p>
+        <p><a href="#galerija">Galerija</a></p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Villa Marijana · Vodice</span>
+      <span>Dobrodošli kao gosti, ostajete kao obitelj.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ENQUIRY PANEL -->
+<div class="panel-overlay" id="panelOverlay"></div>
+<aside class="enquiry-panel" id="enquiryPanel" aria-hidden="true">
+  <button class="close-e" id="closeEnquiry" aria-label="Zatvori">&times;</button>
+  <h3>Upit i rezervacija</h3>
+  <p class="sub">Pošaljite nam termin i pojedinosti — javljamo se s potvrdom i cijenom u najkraćem roku.</p>
+  <form onsubmit="event.preventDefault();this.querySelector('.btn-solid').textContent='Hvala! Javljamo se uskoro.';">
+    <div class="field"><label>Ime i prezime</label><input type="text" required /></div>
+    <div class="field"><label>E-mail</label><input type="email" required /></div>
+    <div class="field"><label>Apartman / soba</label>
+      <select><option>Apartman Lavanda</option><option>Apartman Maslina</option><option>Apartman Marina</option><option>Soba Ružmarin</option><option>Nisam siguran/na</option></select>
+    </div>
+    <div class="field"><label>Termin (dolazak — odlazak)</label><input type="text" placeholder="npr. 12.07. — 19.07." /></div>
+    <div class="field"><label>Broj gostiju</label><input type="number" min="1" value="2" /></div>
+    <div class="field"><label>Poruka</label><textarea placeholder="Recite nam nešto o svom boravku..."></textarea></div>
+    <button type="submit" class="btn btn-solid">Pošalji upit</button>
+  </form>
+</aside>
+
+<!-- MOBILE BOOKING BAR -->
+<div class="mobile-bar">
+  <a class="btn btn-ghost" style="border-color:var(--line);color:var(--text-dark)" data-open-enquiry href="#">Upit</a>
+  <a class="btn btn-solid" data-open-enquiry href="#">Rezerviraj</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script>
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Preloader */
+(function(){
+  const pl=document.querySelector('.preloader');
+  if(reduceMotion){pl.style.display='none';document.body.style.cursor='';return;}
+  gsap.timeline()
+    .to('.preloader-name',{opacity:1,y:0,duration:.9,ease:'power3.out'})
+    .to('.preloader-sub',{opacity:1,duration:.7,ease:'power2.out'},'-=.4')
+    .to('.preloader-name, .preloader-sub',{opacity:.0,duration:.5,delay:.5},'+=.1')
+    .to(pl,{yPercent:-100,duration:.9,ease:'power4.inOut',onComplete:()=>pl.style.display='none'});
+})();
+
+/* Lenis */
+let lenis;
+if(!reduceMotion){
+  lenis=new Lenis({duration:1.2,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),smoothWheel:true});
+  gsap.registerPlugin(ScrollTrigger);
+  lenis.on('scroll',ScrollTrigger.update);
+  gsap.ticker.add(t=>lenis.raf(t*1000));
+  gsap.ticker.lagSmoothing(0);
+}else{gsap.registerPlugin(ScrollTrigger);}
+
+/* Smooth anchors */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const id=a.getAttribute('href');
+    if(id.length>1){const t=document.querySelector(id);if(t){e.preventDefault();
+      if(lenis)lenis.scrollTo(t,{offset:-70});else t.scrollIntoView({behavior:'smooth'});
+      document.getElementById('mobileMenu').classList.remove('open');}}
+  });
+});
+
+/* Header scroll */
+const header=document.getElementById('header');
+ScrollTrigger.create({start:'top -60',end:99999,onUpdate:s=>{
+  header.classList.toggle('scrolled',s.scroll()>60);
+}});
+
+/* Reveals */
+if(!reduceMotion){
+  gsap.utils.toArray('[data-reveal]').forEach(el=>{
+    gsap.fromTo(el,{y:40,opacity:0},{y:0,opacity:1,duration:1,ease:'power3.out',
+      scrollTrigger:{trigger:el,start:'top 85%'}});
+  });
+  /* hero subtle breathing zoom */
+  gsap.fromTo('.hero-bg img',{scale:1.04},{scale:1.12,ease:'none',
+    scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1.4}});
+}
+
+/* Swiper */
+new Swiper('.room-swiper',{
+  slidesPerView:1.1,spaceBetween:22,grabCursor:true,
+  navigation:{nextEl:'.room-next',prevEl:'.room-prev'},
+  breakpoints:{640:{slidesPerView:2,spaceBetween:24},1024:{slidesPerView:3,spaceBetween:28}}
+});
+
+/* Custom cursor */
+if(window.matchMedia('(hover:hover)').matches && !reduceMotion){
+  const c=document.querySelector('.cursor'),r=document.querySelector('.cursor-ring');
+  window.addEventListener('mousemove',e=>{
+    gsap.to(c,{x:e.clientX,y:e.clientY,duration:.15,ease:'power2.out'});
+    gsap.to(r,{x:e.clientX,y:e.clientY,duration:.5,ease:'power2.out'});
+  });
+  document.querySelectorAll('a,button,input,textarea,select,.room-card').forEach(el=>{
+    el.addEventListener('mouseenter',()=>gsap.to(r,{scale:1.6,duration:.3}));
+    el.addEventListener('mouseleave',()=>gsap.to(r,{scale:1,duration:.3}));
+  });
+}else{document.body.style.cursor='auto';}
+
+/* Mobile menu */
+const mm=document.getElementById('mobileMenu');
+document.getElementById('navToggle').addEventListener('click',()=>mm.classList.add('open'));
+document.getElementById('menuClose').addEventListener('click',()=>mm.classList.remove('open'));
+
+/* Enquiry panel */
+const panel=document.getElementById('enquiryPanel'),ov=document.getElementById('panelOverlay');
+function openPanel(){gsap.to(panel,{x:0,duration:.5,ease:'power3.inOut'});ov.classList.add('show');panel.style.transform='translateX(0)';if(lenis)lenis.stop();}
+function closePanel(){gsap.to(panel,{x:'100%',duration:.4,ease:'power3.in'});ov.classList.remove('show');if(lenis)lenis.start();}
+document.querySelectorAll('[data-open-enquiry]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openPanel();}));
+document.getElementById('closeEnquiry').addEventListener('click',closePanel);
+ov.addEventListener('click',closePanel);
+</script>
+</body>
+</html>
